@@ -14,13 +14,12 @@ const allowedOrigins = [
     "http://localhost:3000",
     "http://localhost:5173",
     "https://ask-me-please-theta.vercel.app",
+    "https://askmeplease-gkxigz30t-askmeplease.vercel.app",
 ];
 
 app.use(
     cors({
         origin: function (origin, callback) {
-            // Allow requests without an origin
-            // such as Postman/server-to-server requests.
             if (!origin) {
                 return callback(null, true);
             }
