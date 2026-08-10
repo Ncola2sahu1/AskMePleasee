@@ -157,7 +157,7 @@ export const BookingModal = ({
                 <div className="flex justify-between ...">
                   <span className="font-semibold">Trip Cost:</span>
                   <span className="font-bold text-sky-600">
-                    {totalPrice.toLocaleString()}
+                    ₹{totalPrice.toLocaleString()}
                   </span>
                 </div>
               </div>
