@@ -1,0 +1,6 @@
+{
+  "name": "Travel Around The World",
+  "description": "A complete travel booking landing page featuring flight and hotel search, popular packages, pricing plans, booking guide, and testimonials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
