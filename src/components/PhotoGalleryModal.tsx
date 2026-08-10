@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import React, { useEffect, useState } from "react";
 import {
   X,
@@ -86,7 +87,7 @@ export const PhotoGalleryModal: React.FC<PhotoGalleryModalProps> = ({
           setStatus("loading");
 
           const response = await fetch(
-            `http://localhost:5000/api/photo-guide?lat=${latitude}&lon=${longitude}`
+            `${API_URL}/api/photo-guide?lat=${latitude}&lon=${longitude}`
           );
 
           const data = await response.json();

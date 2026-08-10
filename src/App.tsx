@@ -1,3 +1,4 @@
+import { API_URL } from "./config";
 import FloatingAIAssistant from "./components/FloatingAIAssistant";
 import TripDetailsModal from "./components/TripDetailsModal";
 import { useEffect, useState } from "react";
@@ -83,11 +84,13 @@ export default function App() {
 
 
 
-        `http://localhost:5000/api/weather?city=${encodeURIComponent(searchState.destination + ", India")}`
+        `${API_URL}/api/weather?city=${encodeURIComponent(
+          searchState.destination + ", India"
+        )}`
 
       );
       const imageResponse = await fetch(
-        `http://localhost:5000/api/image?destination=${encodeURIComponent(
+        `${API_URL}/api/image?destination=${encodeURIComponent(
           searchState.destination
         )}`
       );
@@ -96,7 +99,7 @@ export default function App() {
       console.log("PEXELS DATA:", imageData);
       const routeResponse = await fetch(
 
-        `http://localhost:5000/api/route?start=${encodeURIComponent(
+        `${API_URL}/api/route?start=${encodeURIComponent(
           searchState.startingPoint
         )}&destination=${encodeURIComponent(searchState.destination)}`
 
@@ -197,7 +200,7 @@ Return ONLY valid JSON.
 `;
 
       const response = await fetch(
-        "http://localhost:5000/api/plan-trip",
+        `${API_URL}/api/plan-trip`,
         {
           method: "POST",
           headers: {

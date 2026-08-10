@@ -8,10 +8,6 @@ dotenv.config({
 });
 
 console.log("ENV PATH:", path.join(__dirname, ".env"));
-console.log("PORT:", process.env.PORT);
-console.log(process.env.WEATHER_API_KEY);
-console.log("OpenRouter Key:", process.env.OPENROUTER_API_KEY);
-console.log("OpenRouter Key Exists:", !!process.env.OPENROUTER_API_KEY);
 
 const app = require("./app");
 
