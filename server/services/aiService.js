@@ -7,163 +7,166 @@ const client = new OpenAI({
 
 async function generateTripPlan(prompt) {
   try {
-    const completion = await client.chat.completions.create({
-      model: "google/gemma-4-26b-a4b-it:free",
+    if (!process.env.OPENROUTER_API_KEY) {
+      throw new Error("OPENROUTER_API_KEY is missing on the server");
+    }
 
+    console.log("========== GENERATE TRIP ==========");
+    console.log("Prompt:", prompt);
+
+    const completion = await client.chat.completions.create({
+      model: "openrouter/free",
       messages: [
         {
           role: "system",
           content: `
-You are AskMePlease AI.
-
-You are the world's best travel planner.
+You are AskMePlease AI, a professional travel planner.
 
 Your ONLY job is to generate valid JSON.
 
-Never write markdown.
-Never write explanations.
-Never write \`\`\`json.
+Return ONLY valid JSON.
+Do not use markdown.
+Do not use code fences.
+Do not write explanations before or after the JSON.
 
-Always return ONLY valid JSON.
-Return EXACTLY this JSON structure:
+Return exactly this structure:
 
 {
-  "trips":[
+  "trips": [
     {
-      "id":1,
-      "title":"Budget Route",
-      "transport":"Train",
-"distance":"1200 km",
-"travelTime":"18 hr",
-      "hotel":"Budget Hotel",
-      "hotelRating":4.2,
-      "food":{
-"breakfast":"Included",
-"lunch":"₹250",
-"dinner":"₹350"
-}
-      "duration":"3 Days",
-      "totalCost":9000,
-      "rating":4.5,
-      "imageType":"Temple",
-      "weather":"22°C Pleasant",
-
-      "budgetType":"Budget Friendly",
-
-      "places":[
+      "id": 1,
+      "title": "Budget Route",
+      "transport": "Train",
+      "distance": "1200 km",
+      "travelTime": "18 hr",
+      "hotel": "Budget Hotel",
+      "hotelRating": 4.2,
+      "food": {
+        "breakfast": "Included",
+        "lunch": "₹250",
+        "dinner": "₹350"
+      },
+      "duration": "3 Days",
+      "totalCost": 9000,
+      "rating": 4.5,
+      "imageType": "Temple",
+      "weather": "22°C Pleasant",
+      "budgetType": "Budget Friendly",
+      "places": [
         "Place 1",
         "Place 2",
         "Place 3"
       ],
-
-      "included":[
+      "included": [
         "Hotel",
         "Breakfast",
         "Transport",
         "Sightseeing"
       ],
-
-      "excluded":[
+      "excluded": [
         "Shopping",
         "Insurance"
       ],
-
-      "carryItems":[
+      "carryItems": [
         "Government ID",
         "Power Bank",
         "Medicines"
       ],
-
-      "aiRecommendation":"Perfect for families looking for a comfortable budget trip.",
-
-      "itinerary":[
+      "aiRecommendation": "Perfect for families looking for a comfortable budget trip.",
+      "itinerary": [
         "Reach destination, hotel check-in and explore the local market.",
-        "Visit major attractions, enjoy local food and shopping.",
+        "Visit major attractions and enjoy local food.",
         "Breakfast, checkout and return journey."
       ]
     }
   ]
 }
 
-IMPORTANT RULES
-
-1. Never exceed the user's budget.
-2. If budget is too low, reduce hotel quality.
-3. If still not possible, suggest cheaper transport.
-4. totalCost must always be less than or equal to the user's budget.
-5. Always return exactly 3 travel options.
-6. Return ONLY JSON. No markdown, no explanation.
-7. itinerary must contain detailed activities, not only "Day 1", "Day 2".
-8. aiRecommendation must be 1-2 lines.
-9. included must contain 3-5 items.
-10. excluded must contain 2-4 items.
-11. carryItems must contain 3-5 useful travel items.
-12. places must contain 3-6 famous tourist places.
-13. hotelRating must be between 3.5 and 5.
-14. image must match the destination as closely as possible.
-15. Budget Route must ALWAYS be the cheapest option.
-16. Comfortable Route must ALWAYS cost more than Budget Route.
-17. Luxury Route must ALWAYS cost more than Comfortable Route.
-18. The three prices must never be equal.
-19. If user's budget is ₹10000 then an example is:
-Budget : ₹7200
-Comfort : ₹8600
-Luxury : ₹10000
-20. Luxury should always use the highest possible budget without exceeding it.
-21. travelTime must depend on transport.
-
-Flight = 1-4 hours
-
-Train = 8-30 hours
-
-Bus = 6-20 hours
-
-Train + Cab = slightly faster than Train
-22. Budget hotel rating between 3.8 and 4.3
-
-Comfort hotel rating between 4.2 and 4.6
-
-Luxury hotel rating between 4.7 and 5.0
-23. Image must match the destination.
-
-Examples
-
-Goa -> Beach
-
-Manali -> Snow Mountains
-
-Jaipur -> Hawa Mahal
-
-Vaishno Devi -> Temple
-
-Agra -> Taj Mahal
-24. Every trip MUST include:
-    distance
-    travelTime
-    transport
-
-25. distance and travelTime MUST describe the selected transport.
-
-26. Never use road distance for Flight.
-
-27. Never use flight time for Train, Bus or Car.
-
-28. Budget Route should prefer Train, Bus or Car over Flight
-    whenever a practical ground option exists within budget.
+Rules:
+1. Return exactly 3 trips.
+2. Never exceed the user's budget.
+3. Budget Route must be cheapest.
+4. Comfortable Route must cost more than Budget Route.
+5. Luxury Route must cost more than Comfortable Route.
+6. All three prices must be different.
+7. Luxury Route should use the highest possible budget without exceeding it.
+8. Every trip must contain distance, travelTime and transport.
+9. travelTime must match the selected transport.
+10. places must contain 3-6 places.
+11. included must contain 3-5 items.
+12. excluded must contain 2-4 items.
+13. carryItems must contain 3-5 items.
+14. hotelRating must be between 3.5 and 5.
+15. itinerary must contain detailed activities.
+16. Return ONLY JSON.
 `
         },
-
         {
           role: "user",
-          content: prompt,
-        },
+          content: prompt
+        }
       ],
+
+      response_format: {
+        type: "json_object"
+      }
     });
 
+    const rawAnswer = completion?.choices?.[0]?.message?.content;
 
-    return completion.choices[0].message.content;
+    console.log("========== AI RAW RESPONSE ==========");
+    console.log(rawAnswer);
+
+    if (!rawAnswer) {
+      throw new Error("AI returned an empty response");
+    }
+
+    // Remove markdown fences if the model/provider still adds them.
+    let cleanAnswer = rawAnswer
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
+
+    // If there is any accidental text before/after JSON,
+    // extract the actual JSON object.
+    const firstBrace = cleanAnswer.indexOf("{");
+    const lastBrace = cleanAnswer.lastIndexOf("}");
+
+    if (firstBrace === -1 || lastBrace === -1) {
+      console.error("AI did not return JSON:", cleanAnswer);
+      throw new Error("AI returned an invalid JSON response");
+    }
+
+    cleanAnswer = cleanAnswer.slice(firstBrace, lastBrace + 1);
+
+    let parsed;
+
+    try {
+      parsed = JSON.parse(cleanAnswer);
+    } catch (parseError) {
+      console.error("========== JSON PARSE ERROR ==========");
+      console.error(parseError.message);
+      console.error("AI RESPONSE:", cleanAnswer);
+
+      throw new Error("AI returned invalid JSON");
+    }
+
+    if (!parsed.trips || !Array.isArray(parsed.trips)) {
+      throw new Error("AI response does not contain a valid trips array");
+    }
+
+    console.log("Generated trips:", parsed.trips.length);
+
+    return JSON.stringify(parsed);
+
   } catch (err) {
+    console.error("========== OPENROUTER ERROR ==========");
     console.error(err);
+
+    if (err.response?.data) {
+      console.error("OpenRouter response:", err.response.data);
+    }
+
     throw err;
   }
 }
@@ -277,8 +280,7 @@ async function chatWithAIService(message) {
   }
 
   const completion = await client.chat.completions.create({
-
-    model: "google/gemma-4-26b-a4b-it:free",
+    model: "openrouter/free",
 
     messages: [
 

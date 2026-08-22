@@ -84,9 +84,7 @@ export default function App() {
 
 
 
-        `${API_URL}/api/weather?city=${encodeURIComponent(
-          searchState.destination + ", India"
-        )}`
+        `${API_URL}/api/weather?city=${encodeURIComponent(searchState.destination + ", India")}`
 
       );
       const imageResponse = await fetch(

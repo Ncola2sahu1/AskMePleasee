@@ -16,15 +16,12 @@ const planTrip = async (req, res) => {
 
         const answer = await generateTripPlan(prompt);
 
-        console.log(answer);
+        const parsed = JSON.parse(answer);
 
-
-        const cleanAnswer = answer
-            .replace(/```json/g, "")
-            .replace(/```/g, "")
-            .trim();
-
-        const parsed = JSON.parse(cleanAnswer);
+        return res.status(200).json({
+            success: true,
+            trips: parsed.trips
+        });
 
         return res.status(200).json({
             success: true,

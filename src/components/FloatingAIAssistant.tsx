@@ -1,4 +1,4 @@
-import { API_URL } from "../config";
+
 import { useState } from "react";
 import { Bot, X, Send, Sparkles } from "lucide-react";
 
@@ -35,7 +35,7 @@ export default function FloatingAIAssistant() {
 
         try {
 
-            const response = await fetch(`${API_URL}/api/chat`, {
+            const response = await fetch("http://localhost:5000/api/chat", {
                 method: "POST",
 
                 headers: {
