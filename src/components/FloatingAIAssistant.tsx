@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Bot, X, Send, Sparkles } from "lucide-react";
 
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 interface Message {
     role: "assistant" | "user";
     text: string;
@@ -147,8 +149,8 @@ export default function FloatingAIAssistant() {
                             <div
                                 key={`${msg.role}-${index}`}
                                 className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-4 shadow ${msg.role === "assistant"
-                                        ? "bg-white text-slate-800"
-                                        : "ml-auto bg-sky-600 text-white"
+                                    ? "bg-white text-slate-800"
+                                    : "ml-auto bg-sky-600 text-white"
                                     }`}
                             >
                                 {msg.text}
