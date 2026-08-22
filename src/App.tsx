@@ -1,4 +1,4 @@
-import { API_URL } from "./config";
+import { API_BASE_URL } from "./config";
 import FloatingAIAssistant from "./components/FloatingAIAssistant";
 import TripDetailsModal from "./components/TripDetailsModal";
 import { useEffect, useState } from "react";
@@ -80,12 +80,9 @@ export default function App() {
     try {
 
       setLoadingAI(true);
-      const weatherResponse = await fetch(
-
-
-
-        `${API_URL}/api/weather?city=${encodeURIComponent(searchState.destination + ", India")}`
-
+      const weatherResponse = awaitfetch(
+        `${API_BASE_URL}/api/weather?city=` +
+        encodeURIComponent(searchState.destination + ", India")
       );
       const imageResponse = await fetch(
         `${API_URL}/api/image?destination=${encodeURIComponent(

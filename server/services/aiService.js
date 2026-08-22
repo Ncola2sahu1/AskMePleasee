@@ -171,14 +171,21 @@ Rules:
   }
 }
 async function getWeather(city) {
-
   const key = process.env.WEATHER_API_KEY;
 
-  const url = `https://api.weatherapi.com/v1/current.json?key=${key}&q=${encodeURIComponent(city)}`;
+  if (!key) {
+    throw new Error("WEATHER_API_KEY is missing on server");
+  }
 
-  const { data } = await axios.get(url);
+  const url =
+    `https://api.weatherapi.com/v1/current.json` +
+    `?key=${encodeURIComponent(key)}` +
+    `&q=${encodeURIComponent(city)}`;
 
-  return `
+  try {
+    const { data } = await axios.get(url);
+
+    return `
 🌤 Weather in ${data.location.name}
 
 🌡 Temperature : ${data.current.temp_c}°C
@@ -189,7 +196,14 @@ async function getWeather(city) {
 
 ☁ Condition : ${data.current.condition.text}
 `;
+  } catch (error) {
+    console.error(
+      "Weather API Error:",
+      error.response?.data || error.message
+    );
 
+    throw new Error("Weather service is currently unavailable");
+  }
 }
 
 
