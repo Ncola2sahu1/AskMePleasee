@@ -1,4 +1,11 @@
-import { TravelPackage, PricingPlan, GuaranteeItem, BookingStep, StatItem, Testimonial } from '../types';
+import {
+  TravelPackage,
+  PricingPlan,
+  GuaranteeItem,
+  BookingStep,
+  StatItem,
+  Testimonial
+} from '../types';
 
 export const POPULAR_PACKAGES: TravelPackage[] = [
   {
@@ -6,48 +13,100 @@ export const POPULAR_PACKAGES: TravelPackage[] = [
     title: 'Greek Islands Escape',
     location: 'Greece',
     duration: '6 Days / 5 Nights',
-    price: 1299,
+    price: 113000,
     rating: 4.8,
-    image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=800&auto=format&fit=crop',
-    description: 'Explore the iconic white-washed architecture of Santorini and Mykonos. Enjoy breathtaking sunsets over the Aegean Sea and authentic Mediterranean cuisine.',
-    highlights: ['Catamaran Sunset Cruise', 'Wine Tasting in Santorini', 'Guided Tour of Ancient Delos', 'Luxury Cliffside Accommodations'],
-    included: ['Roundtrip Flights', '5-Star Hotel Stay', 'Daily Breakfast', 'Airport Transfers', 'Guided Island Tours']
+    image:
+      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=800&auto=format&fit=crop',
+    description:
+      'Explore the iconic white-washed architecture of Santorini and Mykonos. Enjoy breathtaking sunsets over the Aegean Sea and authentic Mediterranean cuisine.',
+    highlights: [
+      'Catamaran Sunset Cruise',
+      'Wine Tasting in Santorini',
+      'Guided Tour of Ancient Delos',
+      'Luxury Cliffside Accommodations'
+    ],
+    included: [
+      'Roundtrip Flights',
+      '5-Star Hotel Stay',
+      'Daily Breakfast',
+      'Airport Transfers',
+      'Guided Island Tours'
+    ]
   },
   {
     id: 'pkg-2',
     title: 'Maldives Paradise',
     location: 'Maldives',
     duration: '5 Days / 4 Nights',
-    price: 1599,
+    price: 139000,
     rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800&auto=format&fit=crop',
-    description: 'Unwind in a luxurious overwater bungalow surrounded by crystal-clear turquoise waters. Experience world-class snorkeling, spa treatments, and candlelit beach dinners.',
-    highlights: ['Private Overwater Villa with Pool', 'Underwater Dining Experience', 'Coral Reef Snorkeling Tour', 'Sunset Dolphin Cruise'],
-    included: ['Sea Plane Transfers', 'All-Inclusive Dining', 'Water Sports Equipment', 'Personal Butler Service', 'Spa Discount Voucher']
+    image:
+      'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800&auto=format&fit=crop',
+    description:
+      'Unwind in a luxurious overwater bungalow surrounded by crystal-clear turquoise waters. Experience world-class snorkeling, spa treatments, and candlelit beach dinners.',
+    highlights: [
+      'Private Overwater Villa with Pool',
+      'Underwater Dining Experience',
+      'Coral Reef Snorkeling Tour',
+      'Sunset Dolphin Cruise'
+    ],
+    included: [
+      'Sea Plane Transfers',
+      'All-Inclusive Dining',
+      'Water Sports Equipment',
+      'Personal Butler Service',
+      'Spa Discount Voucher'
+    ]
   },
   {
     id: 'pkg-3',
     title: 'Canadian Rockies',
     location: 'Canada',
     duration: '7 Days / 6 Nights',
-    price: 1799,
+    price: 156500,
     rating: 4.7,
-    image: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=800&auto=format&fit=crop',
-    description: 'Immerse yourself in the wild beauty of Banff and Jasper National Parks. Marvel at turquoise lakes, glacier peaks, and majestic mountain wildlife.',
-    highlights: ['Lake Louise Canoe Excursion', 'Icefield Parkway Helicopter Ride', 'Banff Gondola & Hot Springs', 'Wildlife Safaris'],
-    included: ['Mountain Lodge Stay', 'Rental SUV with GPS', 'National Park Passes', 'Guided Hiking Tours', 'Daily Breakfast']
+    image:
+      'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=800&auto=format&fit=crop',
+    description:
+      'Immerse yourself in the wild beauty of Banff and Jasper National Parks. Marvel at turquoise lakes, glacier peaks, and majestic mountain wildlife.',
+    highlights: [
+      'Lake Louise Canoe Excursion',
+      'Icefield Parkway Helicopter Ride',
+      'Banff Gondola & Hot Springs',
+      'Wildlife Safaris'
+    ],
+    included: [
+      'Mountain Lodge Stay',
+      'Rental SUV with GPS',
+      'National Park Passes',
+      'Guided Hiking Tours',
+      'Daily Breakfast'
+    ]
   },
   {
     id: 'pkg-4',
     title: 'Japan Discovery',
     location: 'Japan',
     duration: '8 Days / 7 Nights',
-    price: 2199,
+    price: 191500,
     rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800&auto=format&fit=crop',
-    description: 'Journey through the historic temples of Kyoto and the neon energy of Tokyo. Experience high-speed bullet trains, traditional tea ceremonies, and Mount Fuji vistas.',
-    highlights: ['Kyoto Temple & Bamboo Forest Tour', 'Shinkansen Bullet Train Experience', 'Mount Fuji 5th Station Day Trip', 'Tokyo Street Food Walk'],
-    included: ['7-Day Japan Rail Pass', 'Traditional Ryokan Night', 'Bilingual Local Guide', 'Cultural Workshop Admission', 'Daily Breakfast']
+    image:
+      'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800&auto=format&fit=crop',
+    description:
+      'Journey through the historic temples of Kyoto and the neon energy of Tokyo. Experience high-speed bullet trains, traditional tea ceremonies, and Mount Fuji vistas.',
+    highlights: [
+      'Kyoto Temple & Bamboo Forest Tour',
+      'Shinkansen Bullet Train Experience',
+      'Mount Fuji 5th Station Day Trip',
+      'Tokyo Street Food Walk'
+    ],
+    included: [
+      '7-Day Japan Rail Pass',
+      'Traditional Ryokan Night',
+      'Bilingual Local Guide',
+      'Cultural Workshop Admission',
+      'Daily Breakfast'
+    ]
   }
 ];
 
@@ -56,7 +115,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'economy',
     name: 'Economy',
     subtitle: 'Great value for smart travelers',
-    price: 499,
+    price: 41900,
     features: [
       'Economy Class Flights',
       '20kg Baggage',
@@ -68,7 +127,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'premium',
     name: 'Premium',
     subtitle: 'Comfort and convenience',
-    price: 899,
+    price: 77900,
     popular: true,
     features: [
       'Premium Economy Flights',
@@ -82,7 +141,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'business',
     name: 'Business',
     subtitle: 'Luxury and flexibility',
-    price: 1499,
+    price: 129900,
     features: [
       'Business Class Flights',
       '30kg Baggage',
@@ -96,7 +155,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'luxury',
     name: 'Luxury',
     subtitle: 'The ultimate travel experience',
-    price: 2499,
+    price: 217900,
     features: [
       'First Class Flights',
       '35kg Baggage',
@@ -186,7 +245,8 @@ export const STATS: StatItem[] = [
 ];
 
 export const TESTIMONIAL: Testimonial = {
-  quote: "The best travel experience we've ever had! Everything was perfectly organized.",
+  quote:
+    "The best travel experience we've ever had! Everything was perfectly organized.",
   author: 'Sarah J.',
   location: 'New York, USA',
   rating: 5

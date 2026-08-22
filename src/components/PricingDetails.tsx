@@ -10,10 +10,10 @@ interface PricingDetailsProps {
 export const PricingDetails: React.FC<PricingDetailsProps> = ({ onSelectPlan }) => {
   return (
     <section id="pricing-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      
+
       {/* Outer Banner Wrap */}
       <div className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-400 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl overflow-hidden relative">
-        
+
         {/* Background Origami Paper Plane Decorative Graphics on Left */}
         <div className="absolute left-0 bottom-0 w-72 h-72 pointer-events-none opacity-25 hidden lg:block">
           <svg viewBox="0 0 200 200" className="w-full h-full text-white">
@@ -48,11 +48,10 @@ export const PricingDetails: React.FC<PricingDetailsProps> = ({ onSelectPlan }) 
               <div
                 key={plan.id}
                 id={`pricing-card-${plan.id}`}
-                className={`relative bg-white rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
-                  isPopular
+                className={`relative bg-white rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${isPopular
                     ? 'ring-4 ring-sky-300 shadow-2xl transform lg:-translate-y-2 z-20'
                     : 'shadow-lg hover:shadow-xl'
-                }`}
+                  }`}
               >
                 {/* Most Popular Ribbon Badge */}
                 {isPopular && (
@@ -74,7 +73,7 @@ export const PricingDetails: React.FC<PricingDetailsProps> = ({ onSelectPlan }) 
                     {/* Price */}
                     <div className="mt-4">
                       <div className="text-3xl sm:text-4xl font-black text-sky-600">
-                        ${plan.price}
+                        ₹{plan.price.toLocaleString('en-IN')}
                       </div>
                       <span className="text-xs text-gray-400 font-medium">Per Person</span>
                     </div>
@@ -96,11 +95,10 @@ export const PricingDetails: React.FC<PricingDetailsProps> = ({ onSelectPlan }) 
                   <button
                     id={`select-plan-btn-${plan.id}`}
                     onClick={() => onSelectPlan(plan)}
-                    className={`w-full py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all active:scale-95 shadow-sm ${
-                      isPopular
+                    className={`w-full py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all active:scale-95 shadow-sm ${isPopular
                         ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-md hover:shadow-lg'
                         : 'bg-gray-50 hover:bg-sky-50 text-sky-600 border border-sky-200'
-                    }`}
+                      }`}
                   >
                     Select Plan
                   </button>
