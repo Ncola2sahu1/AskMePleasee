@@ -15,7 +15,7 @@ export const PopularPackages: React.FC<PopularPackagesProps> = ({
 }) => {
   return (
     <section id="packages-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      
+
       {/* Header Row */}
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -80,7 +80,9 @@ export const PopularPackages: React.FC<PopularPackagesProps> = ({
             <div className="p-5 pt-0 border-t border-gray-50 mt-2 flex items-center justify-between">
               <div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-black text-sky-600">${pkg.price.toLocaleString()}</span>
+                  <span className="text-xl font-black text-sky-600">
+                    ₹{pkg.price.toLocaleString("en-IN")}
+                  </span>
                   <span className="text-[11px] text-gray-400 font-medium">Per Person</span>
                 </div>
                 <div className="flex items-center gap-1 text-amber-500 text-xs font-bold mt-0.5">
