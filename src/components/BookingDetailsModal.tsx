@@ -26,33 +26,48 @@ export default function BookingDetailsModal({
     onClose,
     onReview,
 }: Props) {
-    if (!isOpen || !trip) return null;
+    if (!isOpen || !trip) {
+        return null;
+    }
+
+    // Normalize the status so values like:
+    // "Completed", "completed ", "COMPLETED"
+    // are all treated as completed.
+    const status = String(trip.booking_status || "")
+        .trim()
+        .toLowerCase();
 
     const isCompleted =
-        trip.booking_status?.toLowerCase() === "completed";
+        status === "completed" ||
+        status === "complete" ||
+        status === "finished";
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-            <div className="relative bg-white rounded-3xl w-[700px] max-w-full p-8 shadow-2xl">
+            <div className="relative w-[700px] max-w-full rounded-3xl bg-white p-8 shadow-2xl">
 
-                {/* Close */}
+                {/* Close button */}
                 <button
+                    type="button"
                     onClick={onClose}
-                    className="absolute right-5 top-5 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center"
+                    className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-700 transition hover:bg-gray-200"
+                    aria-label="Close"
                 >
                     <X size={20} />
                 </button>
 
-                {/* Heading */}
-                <h1 className="text-3xl font-bold text-gray-900 pr-10">
-                    {trip.package_name}
-                </h1>
+                {/* Header */}
+                <div className="pr-12">
+                    <h1 className="text-3xl font-bold text-gray-900">
+                        {trip.package_name}
+                    </h1>
 
-                <p className="text-gray-500 mt-1">
-                    {trip.destination}
-                </p>
+                    <p className="mt-1 text-gray-500">
+                        {trip.destination}
+                    </p>
+                </div>
 
-                {/* Details */}
+                {/* Trip details */}
                 <div className="mt-6 space-y-4 text-gray-700">
 
                     <p>
@@ -85,7 +100,7 @@ export default function BookingDetailsModal({
                         <span
                             className={
                                 isCompleted
-                                    ? "text-green-600 font-semibold"
+                                    ? "font-semibold text-green-600"
                                     : "text-gray-700"
                             }
                         >
@@ -99,22 +114,26 @@ export default function BookingDetailsModal({
                     </p>
                 </div>
 
-                {/* Actions */}
+                {/* Buttons */}
                 <div className="mt-8 flex gap-3">
 
+                    {/* Close */}
                     <button
+                        type="button"
                         onClick={onClose}
-                        className="flex-1 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 font-semibold text-gray-700"
+                        className="flex-1 rounded-xl bg-gray-100 py-3 font-semibold text-gray-700 transition hover:bg-gray-200"
                     >
                         Close
                     </button>
 
+                    {/* Review - ONLY completed trips */}
                     {isCompleted && (
                         <button
+                            type="button"
                             onClick={() => onReview(trip)}
-                            className="flex-1 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold flex items-center justify-center gap-2"
+                            className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 font-semibold text-white shadow-md transition hover:bg-sky-700 active:scale-[0.98]"
                         >
-                            <Star size={18} />
+                            <Star size={18} fill="currentColor" />
                             Rate & Review
                         </button>
                     )}
