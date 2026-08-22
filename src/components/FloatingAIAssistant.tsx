@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Bot, X, Send, Sparkles } from "lucide-react";
 
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-
 interface Message {
     role: "assistant" | "user";
     text: string;
@@ -28,7 +26,9 @@ export default function FloatingAIAssistant() {
     async function sendMessage() {
         const userMessage = message.trim();
 
-        if (!userMessage || loading) return;
+        if (!userMessage || loading) {
+            return;
+        }
 
         setMessages((prev) => [
             ...prev,
@@ -68,7 +68,7 @@ export default function FloatingAIAssistant() {
                 data = JSON.parse(rawText);
             } catch {
                 throw new Error(
-                    `Server returned invalid response (${response.status})`
+                    `Invalid server response (${response.status})`
                 );
             }
 
@@ -83,7 +83,7 @@ export default function FloatingAIAssistant() {
                     ...prev,
                     {
                         role: "assistant",
-                        text: data.answer!,
+                        text: data.answer as string,
                     },
                 ]);
             } else {
@@ -91,7 +91,9 @@ export default function FloatingAIAssistant() {
                     ...prev,
                     {
                         role: "assistant",
-                        text: data.message || "❌ AI couldn't answer.",
+                        text:
+                            data.message ||
+                            "❌ AI couldn't answer your question.",
                     },
                 ]);
             }
@@ -114,11 +116,13 @@ export default function FloatingAIAssistant() {
 
     return (
         <>
-            {/* Floating Button */}
+            {/* Floating AI Button */}
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                aria-label={isOpen ? "Close AskMe AI" : "Open AskMe AI"}
+                aria-label={
+                    isOpen ? "Close AskMe AI" : "Open AskMe AI"
+                }
                 className="fixed bottom-6 right-6 z-[9999] flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-sky-600 to-cyan-500 text-white shadow-2xl transition-all duration-300 hover:scale-110"
             >
                 {isOpen ? <X size={28} /> : <Bot size={30} />}
@@ -127,6 +131,7 @@ export default function FloatingAIAssistant() {
             {/* Chat Window */}
             {isOpen && (
                 <div className="fixed bottom-28 right-6 z-[9999] w-[380px] max-w-[calc(100vw-24px)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+
                     {/* Header */}
                     <div className="bg-gradient-to-r from-sky-600 to-cyan-500 p-5 text-white">
                         <div className="flex items-center gap-3">
@@ -135,7 +140,10 @@ export default function FloatingAIAssistant() {
                             </div>
 
                             <div>
-                                <h2 className="text-lg font-bold">AskMe AI</h2>
+                                <h2 className="text-lg font-bold">
+                                    AskMe AI
+                                </h2>
+
                                 <p className="text-sm opacity-90">
                                     Your Personal Travel Assistant
                                 </p>
@@ -149,8 +157,8 @@ export default function FloatingAIAssistant() {
                             <div
                                 key={`${msg.role}-${index}`}
                                 className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-4 shadow ${msg.role === "assistant"
-                                    ? "bg-white text-slate-800"
-                                    : "ml-auto bg-sky-600 text-white"
+                                        ? "bg-white text-slate-800"
+                                        : "ml-auto bg-sky-600 text-white"
                                     }`}
                             >
                                 {msg.text}
@@ -170,12 +178,17 @@ export default function FloatingAIAssistant() {
                             <input
                                 type="text"
                                 value={message}
-                                onChange={(e) => setMessage(e.target.value)}
+                                onChange={(e) =>
+                                    setMessage(e.target.value)
+                                }
                                 placeholder="Ask anything..."
                                 disabled={loading}
                                 className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-sky-500 disabled:bg-slate-100"
                                 onKeyDown={(e) => {
-                                    if (e.key === "Enter" && !e.shiftKey) {
+                                    if (
+                                        e.key === "Enter" &&
+                                        !e.shiftKey
+                                    ) {
                                         e.preventDefault();
                                         sendMessage();
                                     }
@@ -185,7 +198,9 @@ export default function FloatingAIAssistant() {
                             <button
                                 type="button"
                                 onClick={sendMessage}
-                                disabled={loading || !message.trim()}
+                                disabled={
+                                    loading || !message.trim()
+                                }
                                 aria-label="Send message"
                                 className="rounded-xl bg-sky-600 px-4 text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
