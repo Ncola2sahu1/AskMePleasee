@@ -199,8 +199,8 @@ export default function MyTrips() {
                             )
                         }
                         className={`px-6 py-3 rounded-full whitespace-nowrap font-medium transition ${activeTab === tab.id
-                                ? "bg-sky-600 text-white shadow-md"
-                                : "bg-white text-slate-700 border border-slate-200 hover:border-sky-400"
+                            ? "bg-sky-600 text-white shadow-md"
+                            : "bg-white text-slate-700 border border-slate-200 hover:border-sky-400"
                             }`}
                     >
                         {tab.label}
@@ -305,12 +305,12 @@ export default function MyTrips() {
 
                                         <span
                                             className={`px-3 py-1 rounded-full text-sm font-semibold ${trip.booking_status ===
-                                                    "Cancelled"
-                                                    ? "bg-red-100 text-red-700"
-                                                    : trip.payment_status ===
-                                                        "Paid"
-                                                        ? "bg-green-100 text-green-700"
-                                                        : "bg-yellow-100 text-yellow-700"
+                                                "Cancelled"
+                                                ? "bg-red-100 text-red-700"
+                                                : trip.payment_status ===
+                                                    "Paid"
+                                                    ? "bg-green-100 text-green-700"
+                                                    : "bg-yellow-100 text-yellow-700"
                                                 }`}
                                         >
                                             {trip.booking_status ===
@@ -328,15 +328,15 @@ export default function MyTrips() {
                                     {/* Status */}
                                     <span
                                         className={`px-4 py-2 rounded-full font-semibold ${trip.booking_status ===
-                                                "Confirmed"
-                                                ? "bg-green-100 text-green-700"
+                                            "Confirmed"
+                                            ? "bg-green-100 text-green-700"
+                                            : trip.booking_status ===
+                                                "Completed"
+                                                ? "bg-blue-100 text-blue-700"
                                                 : trip.booking_status ===
-                                                    "Completed"
-                                                    ? "bg-blue-100 text-blue-700"
-                                                    : trip.booking_status ===
-                                                        "Cancelled"
-                                                        ? "bg-red-100 text-red-700"
-                                                        : "bg-yellow-100 text-yellow-700"
+                                                    "Cancelled"
+                                                    ? "bg-red-100 text-red-700"
+                                                    : "bg-yellow-100 text-yellow-700"
                                             }`}
                                     >
                                         {trip.booking_status}
@@ -419,6 +419,12 @@ export default function MyTrips() {
                     onClose={() => {
                         setShowDetails(false);
                         setSelectedTrip(null);
+                    }}
+                    onReview={(trip) => {
+                        setShowDetails(false);
+                        setSelectedTrip(null);
+                        setReviewTrip(trip);
+                        setShowReview(true);
                     }}
                 />
             )}
