@@ -41,7 +41,7 @@ export default function FloatingAIAssistant() {
         setLoading(true);
 
         try {
-            if (!API_URL) {
+            if (!API_BASE_URL) {
                 throw new Error("API URL is not configured");
             }
 
