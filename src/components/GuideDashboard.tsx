@@ -89,8 +89,7 @@ export default function GuideDashboard({
                                     console.error("Logout failed:", error);
                                     return;
                                 }
-
-                                window.location.href = "/login";
+                                window.location.href = "/";
                             }}
                             className="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 text-white transition hover:bg-white/25"
                         >
