@@ -7,6 +7,8 @@ import {
     User,
     Star,
 } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
 interface GuideDashboardProps {
     userName?: string;
@@ -52,7 +54,8 @@ export default function GuideDashboard({
     return (
         <div className="min-h-screen bg-slate-50">
             {/* Header */}
-            <header className="sticky top-0 z-50 bg-gradient-to-r from-sky-600 to-cyan-500 px-6 py-4 text-white shadow-lg">
+            <header
+                className="sticky top-0 z-50 bg-gradient-to-r from-sky-600 to-cyan-500 px-6 py-4 text-white shadow-lg">
                 <div className="mx-auto flex max-w-7xl items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-bold">
@@ -72,9 +75,28 @@ export default function GuideDashboard({
                         <div>
                             <p className="font-semibold">{userName}</p>
                             <p className="text-xs text-white/80">
+
                                 Local Guide
+
                             </p>
                         </div>
+                        <button
+                            type="button"
+                            onClick={async () => {
+                                const { error } = await supabase.auth.signOut();
+
+                                if (error) {
+                                    console.error("Logout failed:", error);
+                                    return;
+                                }
+
+                                window.location.href = "/login";
+                            }}
+                            className="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 text-white transition hover:bg-white/25"
+                        >
+                            <LogOut size={18} />
+                            <span>Logout</span>
+                        </button>
                     </div>
                 </div>
             </header>
@@ -163,8 +185,8 @@ export default function GuideDashboard({
                     <div className="flex items-center gap-4">
                         <div
                             className={`rounded-full p-3 ${available
-                                    ? "bg-green-100 text-green-600"
-                                    : "bg-red-100 text-red-600"
+                                ? "bg-green-100 text-green-600"
+                                : "bg-red-100 text-red-600"
                                 }`}
                         >
                             {available ? (
@@ -192,8 +214,8 @@ export default function GuideDashboard({
                     <button
                         onClick={() => setAvailable((prev) => !prev)}
                         className={`rounded-xl px-5 py-3 font-semibold text-white ${available
-                                ? "bg-green-600 hover:bg-green-700"
-                                : "bg-slate-600 hover:bg-slate-700"
+                            ? "bg-green-600 hover:bg-green-700"
+                            : "bg-slate-600 hover:bg-slate-700"
                             }`}
                     >
                         {available ? "Go Offline" : "Go Available"}
