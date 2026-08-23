@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "./config";
+import GuideDashboard from "./components/GuideDashboard";
 import NearbyGuides from "./components/NearbyGuides";
 import FloatingAIAssistant from "./components/FloatingAIAssistant";
 import TripDetailsModal from "./components/TripDetailsModal";
@@ -30,6 +31,11 @@ import { CheckCircle2, X } from 'lucide-react';
 
 
 export default function App() {
+  const userRole = localStorage.getItem("userRole");
+
+  if (userRole === "guide") {
+    return <GuideDashboard userName="Sahil" />;
+  }
   const [activeSection, setActiveSection] = useState('explore');
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<"traveller" | "guide">("traveller");
