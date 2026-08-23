@@ -31,12 +31,11 @@ import { CheckCircle2, X } from 'lucide-react';
 
 
 export default function App() {
-  const userRole = localStorage.getItem("userRole");
+  const [userRole, setUserRole] = useState<"traveller" | "guide" | null>(
+    () => localStorage.getItem("userRole") as "traveller" | "guide" | null
+  );
 
-  if (userRole === "guide") {
-    return <GuideDashboard userName="Sahil" />;
-  }
-  const [activeSection, setActiveSection] = useState('explore');
+  const [activeSection, setActiveSection] = useState("explore");
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<"traveller" | "guide">("traveller");
   const [walletBalance, setWalletBalance] = useState(0);
@@ -353,6 +352,7 @@ Return ONLY valid JSON.
   }
   useEffect(() => {
 
+
     supabase.auth.getUser().then(({ data }) => {
 
       setUser(data.user);
@@ -362,6 +362,28 @@ Return ONLY valid JSON.
       }
 
     });
+    const handleGuideLogout = async () => {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        console.error("Logout failed:", error);
+        return;
+      }
+
+      localStorage.removeItem("userRole");
+      setUserRole(null);
+      setUser(null);
+      setWalletBalance(0);
+      setActiveSection("explore");
+    };
+    if (userRole === "guide") {
+      return (
+        <GuideDashboard
+          userName={user?.user_metadata?.full_name || "Sahil"}
+          onLogout={handleGuideLogout}
+        />
+      );
+    }
 
     const {
       data: { subscription },
@@ -379,6 +401,7 @@ Return ONLY valid JSON.
 
   }, []);
   console.log("Current User:", user);
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-gray-900 antialiased selection:bg-sky-200 selection:text-sky-900 pb-20 sm:pb-24">
 

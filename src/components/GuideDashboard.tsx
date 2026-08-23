@@ -8,14 +8,15 @@ import {
     Star,
 } from "lucide-react";
 import { LogOut } from "lucide-react";
-import { supabase } from "../lib/supabase";
+
 
 interface GuideDashboardProps {
     userName?: string;
+    onLogout: () => void;
 }
-
 export default function GuideDashboard({
     userName = "Guide",
+    onLogout,
 }: GuideDashboardProps) {
     const [available, setAvailable] = useState(true);
     const [rate, setRate] = useState("1200");
@@ -82,15 +83,7 @@ export default function GuideDashboard({
                         </div>
                         <button
                             type="button"
-                            onClick={async () => {
-                                const { error } = await supabase.auth.signOut();
-
-                                if (error) {
-                                    console.error("Logout failed:", error);
-                                    return;
-                                }
-                                window.location.href = "/";
-                            }}
+                            onClick={onLogout}
                             className="flex items-center gap-2 rounded-xl bg-white/15 px-4 py-3 text-white transition hover:bg-white/25"
                         >
                             <LogOut size={18} />
