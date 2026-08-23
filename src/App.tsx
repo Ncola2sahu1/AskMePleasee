@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "./config";
+import NearbyGuides from "./components/NearbyGuides";
 import FloatingAIAssistant from "./components/FloatingAIAssistant";
 import TripDetailsModal from "./components/TripDetailsModal";
 import { useEffect, useState } from "react";
@@ -27,9 +28,11 @@ import { POPULAR_PACKAGES } from './data/mockData';
 import { TravelPackage, PricingPlan, SearchState } from './types';
 import { CheckCircle2, X } from 'lucide-react';
 
+
 export default function App() {
   const [activeSection, setActiveSection] = useState('explore');
   const [user, setUser] = useState<any>(null);
+  const [role, setRole] = useState<"traveller" | "guide">("traveller");
   const [walletBalance, setWalletBalance] = useState(0);
   console.log("Wallet Balance:", walletBalance);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -38,6 +41,7 @@ export default function App() {
   const [isExpenseOpen, setIsExpenseOpen] = useState(false);
   const [expenseRefreshKey, setExpenseRefreshKey] = useState(0);
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+
 
 
   const [selectedPackage, setSelectedPackage] = useState<TravelPackage | null>(null);
@@ -80,12 +84,15 @@ export default function App() {
     try {
 
       setLoadingAI(true);
-      const weatherResponse = awaitfetch(
-        `${API_BASE_URL}/api/weather?city=` +
-        encodeURIComponent(searchState.destination + ", India")
+      const weatherResponse = await fetch(
+
+
+
+        `${API_BASE_URL}/api/weather?city=${encodeURIComponent(searchState.destination + ", India")}`
+
       );
       const imageResponse = await fetch(
-        `${API_URL}/api/image?destination=${encodeURIComponent(
+        `${API_BASE_URL}/api/image?destination=${encodeURIComponent(
           searchState.destination
         )}`
       );
@@ -94,7 +101,7 @@ export default function App() {
       console.log("PEXELS DATA:", imageData);
       const routeResponse = await fetch(
 
-        `${API_URL}/api/route?start=${encodeURIComponent(
+        `${API_BASE_URL}/api/route?start=${encodeURIComponent(
           searchState.startingPoint
         )}&destination=${encodeURIComponent(searchState.destination)}`
 
@@ -195,7 +202,7 @@ Return ONLY valid JSON.
 `;
 
       const response = await fetch(
-        `${API_URL}/api/plan-trip`,
+        `${API_BASE_URL}/api/plan-trip`,
         {
           method: "POST",
           headers: {

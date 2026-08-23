@@ -1,25 +1,52 @@
-
-import React, { useState } from 'react';
-import { X, User, Lock, Mail, ArrowRight } from 'lucide-react';
+import React, { useState } from "react";
+import {
+  X,
+  User,
+  Lock,
+  Mail,
+  ArrowRight,
+  MapPin,
+  Compass,
+} from "lucide-react";
 import { supabase } from "../lib/supabase";
-
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+type UserRole = "traveller" | "guide";
+
+export const AuthModal: React.FC<AuthModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+
+  const [role, setRole] = useState<UserRole>("traveller");
   const [isSuccess, setIsSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
+  const resetForm = () => {
+    setEmail("");
+    setPassword("");
+    setName("");
+    setRole("traveller");
+    setIsSuccess(false);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (loading) return;
+
+    setLoading(true);
 
     try {
       if (isSignUp) {
@@ -32,6 +59,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           options: {
             data: {
               full_name: name,
+              role,
             },
           },
         });
@@ -40,41 +68,42 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           alert(error.message);
           return;
         }
-        if (data.user) {
 
-          const { error: walletError } =
-            await supabase
-              .from("wallets")
-              .insert([
-                {
-                  user_id: data.user.id,
-                  balance: 0,
-                  cashback: 0,
-                },
-              ]);
+        if (data.user && role === "traveller") {
+          const { error: walletError } = await supabase
+            .from("wallets")
+            .insert([
+              {
+                user_id: data.user.id,
+                balance: 0,
+                cashback: 0,
+              },
+            ]);
 
           if (walletError) {
-            console.log(walletError.message);
+            console.log("Wallet error:", walletError.message);
           }
-
         }
 
-        if (error) {
-          alert(error.message);
-          return;
-        }
-
-        alert("Account created successfully! Please check your email to verify your account.");
+        alert(
+          "Account created successfully! Please check your email to verify your account."
+        );
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
 
         if (error) {
           alert(error.message);
           return;
         }
+
+        const loggedInRole =
+          data.user?.user_metadata?.role || "traveller";
+
+        console.log("Logged in as:", loggedInRole);
 
         alert("Login successful!");
       }
@@ -83,124 +112,237 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
       setTimeout(() => {
         setIsSuccess(false);
+        resetForm();
         onClose();
-      }, 1500);
-
-    } catch (err) {
-      console.error(err);
-      alert("Something went wrong.");
+      }, 1200);
+    } catch (error) {
+      console.error("Authentication error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-sky-100 p-6 sm:p-8">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-2xl">
 
-        {/* Close Button */}
+        {/* Close */}
         <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+          type="button"
+          onClick={() => {
+            resetForm();
+            onClose();
+          }}
+          className="absolute right-5 top-5 z-10 rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
         >
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" />
         </button>
 
-        {/* Title */}
-        <div className="text-center mb-6">
-          <div className="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <User className="w-6 h-6" />
+        {/* Header */}
+        <div className="bg-gradient-to-r from-sky-600 to-cyan-500 px-6 py-7 text-white">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
+            {isSignUp ? (
+              <Compass className="h-6 w-6" />
+            ) : (
+              <User className="h-6 w-6" />
+            )}
           </div>
-          <h3 className="text-2xl font-bold text-gray-900">
-            {isSignUp ? 'Create Account' : 'Welcome Back'}
+
+          <h3 className="text-2xl font-bold">
+            {isSignUp ? "Create your account" : "Welcome back"}
           </h3>
-          <p className="text-xs text-gray-500 mt-1">
-            {isSignUp ? 'Join us to discover exclusive travel packages' : 'Sign in to access your bookings & saved trips'}
+
+          <p className="mt-1 text-sm text-white/80">
+            {isSignUp
+              ? "Choose how you want to use AskMePlease."
+              : "Sign in to continue your journey."}
           </p>
         </div>
 
         {isSuccess ? (
-          <div className="py-6 text-center space-y-2">
-            <div className="text-emerald-600 font-bold text-lg">
-              {isSignUp ? 'Account Created Successfully!' : 'Signed In Successfully!'}
+          <div className="px-6 py-12 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+              ✓
             </div>
-            <p className="text-xs text-gray-500">Redirecting to your dashboard...</p>
+
+            <h3 className="text-lg font-bold text-slate-900">
+              {isSignUp
+                ? "Account created!"
+                : "Signed in successfully!"}
+            </h3>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Setting things up for you...
+            </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 p-6 sm:p-7"
+          >
 
+            {/* Role selection */}
             {isSignUp && (
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-600">
+                  I want to join as
+                </label>
+
+                <div className="grid grid-cols-2 gap-3">
+
+                  <button
+                    type="button"
+                    onClick={() => setRole("traveller")}
+                    className={`rounded-2xl border p-4 text-left transition ${role === "traveller"
+                        ? "border-sky-500 bg-sky-50 ring-2 ring-sky-100"
+                        : "border-slate-200 hover:border-sky-300"
+                      }`}
+                  >
+                    <MapPin
+                      className={`mb-2 h-5 w-5 ${role === "traveller"
+                          ? "text-sky-600"
+                          : "text-slate-400"
+                        }`}
+                    />
+
+                    <p className="font-bold text-slate-900">
+                      Traveller
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-500">
+                      Plan trips & find local guides
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setRole("guide")}
+                    className={`rounded-2xl border p-4 text-left transition ${role === "guide"
+                        ? "border-cyan-500 bg-cyan-50 ring-2 ring-cyan-100"
+                        : "border-slate-200 hover:border-cyan-300"
+                      }`}
+                  >
+                    <Compass
+                      className={`mb-2 h-5 w-5 ${role === "guide"
+                          ? "text-cyan-600"
+                          : "text-slate-400"
+                        }`}
+                    />
+
+                    <p className="font-bold text-slate-900">
+                      Guide
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-500">
+                      Help travellers nearby
+                    </p>
+                  </button>
+
+                </div>
+              </div>
+            )}
+
+            {/* Name */}
+            {isSignUp && (
+              <div>
+                <label className="mb-1 block text-xs font-semibold uppercase text-slate-600">
                   Full Name
                 </label>
+
                 <div className="relative">
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Sarah Jenkins"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                   />
-                  <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+
+                  <User className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
                 </div>
               </div>
             )}
 
+            {/* Email */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">
+              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600">
                 Email Address
               </label>
+
               <div className="relative">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="user@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                 />
-                <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+
+                <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               </div>
             </div>
 
+            {/* Password */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">
+              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600">
                 Password
               </label>
+
               <div className="relative">
                 <input
                   type="password"
                   required
+                  minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                 />
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+
+                <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               </div>
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
-              className="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-2"
+              disabled={loading}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-3 font-bold text-white shadow-lg shadow-sky-100 transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span>{isSignUp ? 'Sign Up' : 'Sign In'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>
+                {loading
+                  ? "Please wait..."
+                  : isSignUp
+                    ? `Create ${role === "guide"
+                      ? "Guide"
+                      : "Traveller"
+                    } Account`
+                    : "Sign In"}
+              </span>
+
+              {!loading && <ArrowRight className="h-4 w-4" />}
             </button>
 
-            <div className="text-center pt-2">
+            {/* Toggle */}
+            <div className="pt-1 text-center">
               <button
                 type="button"
-                onClick={() => setIsSignUp(!isSignUp)}
-                className="text-xs font-medium text-sky-600 hover:underline"
+                onClick={() => {
+                  setIsSignUp(!isSignUp);
+                  setRole("traveller");
+                }}
+                className="text-xs font-semibold text-sky-600 hover:underline"
               >
-                {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
+                {isSignUp
+                  ? "Already have an account? Sign In"
+                  : "Don't have an account? Sign Up"}
               </button>
             </div>
-
           </form>
         )}
-
       </div>
     </div>
   );
