@@ -60,7 +60,7 @@ export default function GuideDashboard({
                 <div className="mx-auto flex max-w-7xl items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-bold">
-                            AskMePlease
+                            PlanMyTravel
                         </h1>
 
                         <p className="text-sm text-white/80">

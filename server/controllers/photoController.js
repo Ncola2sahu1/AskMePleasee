@@ -190,7 +190,7 @@ const getPhotoGuide = async (req, res) => {
             },
             headers: {
                 "User-Agent":
-                    "AskMePlease Travel App/1.0 (hackathon project)",
+                    "PlanMyTravel App/1.0 (hackathon project)",
             },
             timeout: 10000,
         });
@@ -241,7 +241,7 @@ out center tags;
                 headers: {
                     "Content-Type": "text/plain",
                     "User-Agent":
-                        "AskMePlease Travel App/1.0 (hackathon project)",
+                        "PlanMyTravel App/1.0 (hackathon project)",
                 },
                 timeout: 25000,
             }

@@ -191,7 +191,7 @@ export const ProfileDropdown: React.FC<Props> = ({
 
                 <MenuItem
                     icon={<Info size={18} />}
-                    text="About AskMePlease"
+                    text="About PlanMyTravel"
                 />
 
             </div>

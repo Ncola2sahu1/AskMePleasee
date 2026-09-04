@@ -644,7 +644,7 @@ export const PayScannerModal: React.FC<PayScannerModalProps> = ({
 
             <div className="flex justify-center items-center gap-2 mt-4 text-xs text-slate-400">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              Payment secured by AskMePlease
+              Payment secured by PlanMyTravel
             </div>
 
           </div>

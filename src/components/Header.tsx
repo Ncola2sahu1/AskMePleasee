@@ -98,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
 
               <h1 className="text-xl sm:text-2xl font-black">
-                AskMePlease
+                PlanMyTravel
               </h1>
 
               <p className="text-[10px] uppercase tracking-widest text-sky-100">

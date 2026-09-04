@@ -155,7 +155,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           <p className="mt-1 text-sm text-white/80">
             {isSignUp
-              ? "Choose how you want to use AskMePlease."
+              ? "Choose how you want to use PlanMyTravel."
               : "Sign in to continue your journey."}
           </p>
         </div>
@@ -195,14 +195,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="button"
                     onClick={() => setRole("traveller")}
                     className={`rounded-2xl border p-4 text-left transition ${role === "traveller"
-                        ? "border-sky-500 bg-sky-50 ring-2 ring-sky-100"
-                        : "border-slate-200 hover:border-sky-300"
+                      ? "border-sky-500 bg-sky-50 ring-2 ring-sky-100"
+                      : "border-slate-200 hover:border-sky-300"
                       }`}
                   >
                     <MapPin
                       className={`mb-2 h-5 w-5 ${role === "traveller"
-                          ? "text-sky-600"
-                          : "text-slate-400"
+                        ? "text-sky-600"
+                        : "text-slate-400"
                         }`}
                     />
 
@@ -219,14 +219,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="button"
                     onClick={() => setRole("guide")}
                     className={`rounded-2xl border p-4 text-left transition ${role === "guide"
-                        ? "border-cyan-500 bg-cyan-50 ring-2 ring-cyan-100"
-                        : "border-slate-200 hover:border-cyan-300"
+                      ? "border-cyan-500 bg-cyan-50 ring-2 ring-cyan-100"
+                      : "border-slate-200 hover:border-cyan-300"
                       }`}
                   >
                     <Compass
                       className={`mb-2 h-5 w-5 ${role === "guide"
-                          ? "text-cyan-600"
-                          : "text-slate-400"
+                        ? "text-cyan-600"
+                        : "text-slate-400"
                         }`}
                     />
 
